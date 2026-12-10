@@ -29,9 +29,16 @@
   --radius-pill: 999px;
   --shadow-soft: 0 14px 38px rgba(23, 39, 30, 0.07);
   --shadow-elevated: 0 24px 60px rgba(15, 28, 21, 0.16);
+
+  /* Controle fácil da marca d'água fixa de fundo (logo_raizes.png) */
+  --watermark-opacity: 0.14;
+  /* Ajuste aqui: 0.05 (bem suave) até 0.30 (bem visível) */
+  --watermark-size: min(76vmin, 900px);
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -49,6 +56,24 @@ body {
   font-size: 15.5px;
   line-height: 1.65;
   overflow-x: hidden;
+  position: relative;
+}
+
+/* Marca d'água fixa com a logo Raízes Amazônicas */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("assets/logo_raizes.png") center center / var(--watermark-size) no-repeat;
+  opacity: var(--watermark-opacity);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body>* {
+  position: relative;
+  z-index: 1;
 }
 
 a {
@@ -56,12 +81,16 @@ a {
   text-decoration: none;
 }
 
-img, svg {
+img,
+svg {
   display: block;
   max-width: 100%;
 }
 
-button, input, select, textarea {
+button,
+input,
+select,
+textarea {
   font: inherit;
   color: inherit;
 }
@@ -90,13 +119,11 @@ button {
 .woven-border {
   height: 8px;
   width: 100%;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--ochre) 0 18px,
-    var(--forest) 18px 36px,
-    var(--sage) 36px 54px,
-    var(--terracotta) 54px 72px
-  );
+  background: repeating-linear-gradient(90deg,
+      var(--ochre) 0 18px,
+      var(--forest) 18px 36px,
+      var(--sage) 36px 54px,
+      var(--terracotta) 54px 72px);
 }
 
 /* ================= TOPBAR UNIFORME EM LINHA ÚNICA ================= */
@@ -132,20 +159,22 @@ button {
 }
 
 .logo-emblem {
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--ochre), var(--terracotta));
-  color: var(--forest);
+  background: var(--bg-cream);
+  padding: 3px;
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4);
+  overflow: hidden;
+  border: 1.5px solid rgba(220, 161, 70, 0.55);
 }
 
-.logo-emblem svg {
-  width: 20px;
-  height: 20px;
+.logo-emblem img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .logo-title {
@@ -565,7 +594,7 @@ button {
 
 /* ================= TRÍADE POVO / GOVERNO / POLÍTICAS (DIAGRAMA DE CONEXÃO) ================= */
 .triad-section {
-  background: var(--bg-paper);
+  background: rgba(251, 249, 243, 0.72);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
@@ -600,8 +629,13 @@ button {
   background: var(--sage);
 }
 
-.triad-pillar:nth-child(2)::after { background: var(--ochre); }
-.triad-pillar:nth-child(3)::after { background: var(--terracotta); }
+.triad-pillar:nth-child(2)::after {
+  background: var(--ochre);
+}
+
+.triad-pillar:nth-child(3)::after {
+  background: var(--terracotta);
+}
 
 .pillar-icon {
   width: 48px;
@@ -614,8 +648,13 @@ button {
   font-size: 22px;
 }
 
-.triad-pillar:nth-child(2) .pillar-icon { background: var(--ochre-pale); }
-.triad-pillar:nth-child(3) .pillar-icon { background: #f4dfd6; }
+.triad-pillar:nth-child(2) .pillar-icon {
+  background: var(--ochre-pale);
+}
+
+.triad-pillar:nth-child(3) .pillar-icon {
+  background: #f4dfd6;
+}
 
 .triad-pillar h3 {
   font-family: var(--font-serif);
@@ -786,7 +825,7 @@ button {
 
 /* ================= LIVRO-CARTILHA INTERATIVO (USO + INVESTIMENTO) ================= */
 .booklet-section {
-  background: var(--bg-sage-tint);
+  background: rgba(227, 233, 223, 0.72);
 }
 
 .booklet-shell {
@@ -980,8 +1019,15 @@ button {
 }
 
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .tutorial-media {
@@ -1151,8 +1197,18 @@ button {
 }
 
 @keyframes blinkOled {
-  0%, 49% { background: #38bdf8; color: #060a10; }
-  50%, 100% { background: transparent; color: #38bdf8; }
+
+  0%,
+  49% {
+    background: #38bdf8;
+    color: #060a10;
+  }
+
+  50%,
+  100% {
+    background: transparent;
+    color: #38bdf8;
+  }
 }
 
 .oled-chip-bar {
@@ -1200,7 +1256,7 @@ button {
 
 /* ================= REDE COLABORATIVA & CENTRAL DE FORMULÁRIOS EM ABAS ================= */
 .hub-section {
-  background: var(--bg-paper);
+  background: rgba(251, 249, 243, 0.72);
   border-top: 1px solid var(--line);
 }
 
@@ -1442,7 +1498,7 @@ button {
 
 /* ================= SLIDES DE APRESENTAÇÃO (FORMATO CANVAS 16:9 MODERNO) ================= */
 .slides-wrap {
-  background: var(--bg-sand);
+  background: rgba(234, 229, 213, 0.72);
 }
 
 .deck-frame {
@@ -1620,28 +1676,43 @@ dialog.lightbox::backdrop {
 
 /* ================= RESPONSIVO ================= */
 @media (max-width: 1180px) {
-  .nav-menu { display: none; }
-  .mobile-toggle { display: grid; }
+  .nav-menu {
+    display: none;
+  }
+
+  .mobile-toggle {
+    display: grid;
+  }
+
   .hero-bento,
   .cosmo-wrapper,
   .studio-grid,
   .form-tab-panel {
     grid-template-columns: 1fr;
   }
+
   .founders-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
   .journey-timeline {
     grid-template-columns: repeat(2, 1fr);
   }
+
   .booklet-pages-grid {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 720px) {
-  .section { padding: 56px 0; }
-  .hero-main-card { padding: 30px 24px; }
+  .section {
+    padding: 56px 0;
+  }
+
+  .hero-main-card {
+    padding: 30px 24px;
+  }
+
   .hero-metrics,
   .triad-hub,
   .journey-timeline,
@@ -1655,27 +1726,38 @@ dialog.lightbox::backdrop {
   .video-chapters-grid {
     grid-template-columns: 1fr;
   }
+
   .booklet-page-card,
   .tutorial-slide.is-active {
     grid-template-columns: 1fr;
     text-align: center;
   }
+
   .booklet-figure {
     max-width: 150px;
     margin-inline: auto;
   }
+
   .nav-cta-group .btn-ghost-light {
     display: none;
   }
+
   .deck-stage {
     padding: 26px 20px;
   }
 }
 
 @media print {
-  .navbar-wrap, .hero-coletivo, .studio-grid, .forms-portal, .slides-wrap, .site-footer {
+
+  .navbar-wrap,
+  .hero-coletivo,
+  .studio-grid,
+  .forms-portal,
+  .slides-wrap,
+  .site-footer {
     display: none !important;
   }
+
   .booklet-panel[hidden] {
     display: block !important;
     margin-top: 24px;
